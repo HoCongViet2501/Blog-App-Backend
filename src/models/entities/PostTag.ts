@@ -1,10 +1,11 @@
-import { Entity, PrimaryGeneratedColumn, Column, CreateDateColumn, ManyToOne, JoinColumn } from 'typeorm';
+import { Entity, PrimaryGeneratedColumn, Column, CreateDateColumn, ManyToOne, JoinColumn, Generated } from 'typeorm';
 import { Post } from './Post.js';
 import { Tag } from './Tag.js';
 
 @Entity('post_tags')
 export class PostTag {
   @PrimaryGeneratedColumn()
+  @Generated('increment')
   id!: number;
 
   @Column()

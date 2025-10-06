@@ -9,7 +9,7 @@ export class UserRepository {
         this.repo = AppDataSource.getRepository(User);
     }
 
-    async createUser(userData: CreateUserDTO): Promise<CreateUserDTO> {
+    async createUser(userData: CreateUserDTO): Promise<User> {
         const user = this.repo.create(userData);
         return await this.repo.save(user);
     }

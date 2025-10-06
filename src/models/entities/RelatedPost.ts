@@ -1,9 +1,10 @@
-import { Entity, PrimaryGeneratedColumn, Column, CreateDateColumn, ManyToOne, JoinColumn } from 'typeorm';
+import { Entity, PrimaryGeneratedColumn, Column, CreateDateColumn, ManyToOne, JoinColumn, Generated } from 'typeorm';
 import { Post } from './Post.js';
 
 @Entity('related_posts')
 export class RelatedPost {
   @PrimaryGeneratedColumn()
+  @Generated('increment')
   id!: number;
 
   @Column()

@@ -1,10 +1,11 @@
-import { Entity, PrimaryGeneratedColumn, Column, CreateDateColumn, UpdateDateColumn } from 'typeorm';
+import { Entity, PrimaryGeneratedColumn, Column, CreateDateColumn, UpdateDateColumn, Generated } from 'typeorm';
 
 export type SubscriberStatus = 'active' | 'unsubscribed' | 'bounced';
 
 @Entity('subscribers')
 export class Subscriber {
   @PrimaryGeneratedColumn()
+  @Generated('increment')
   id!: number;
 
   @Column({ unique: true })

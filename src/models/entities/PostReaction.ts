@@ -1,4 +1,4 @@
-import { Entity, PrimaryGeneratedColumn, Column, CreateDateColumn, ManyToOne, JoinColumn } from 'typeorm';
+import { Entity, PrimaryGeneratedColumn, Column, CreateDateColumn, ManyToOne, JoinColumn, Generated } from 'typeorm';
 import { Post } from './Post.js';
 import { User } from './UserEntity.js';
 
@@ -7,6 +7,7 @@ export type ReactionType = 'like' | 'love' | 'insightful';
 @Entity('post_reactions')
 export class PostReaction {
   @PrimaryGeneratedColumn()
+  @Generated('increment')
   id!: number;
 
   @Column()

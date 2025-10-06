@@ -1,9 +1,10 @@
-import { Entity, PrimaryGeneratedColumn, Column, CreateDateColumn, ManyToOne, JoinColumn } from 'typeorm';
+import { Entity, PrimaryGeneratedColumn, Column, CreateDateColumn, ManyToOne, JoinColumn, Generated } from 'typeorm';
 import { User } from './UserEntity.js';
 
 @Entity('search_queries')
 export class SearchQuery {
   @PrimaryGeneratedColumn()
+  @Generated('increment')
   id!: number;
 
   @Column()

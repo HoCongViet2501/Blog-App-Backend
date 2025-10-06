@@ -1,4 +1,4 @@
-import { Entity, PrimaryGeneratedColumn, Column, CreateDateColumn, UpdateDateColumn, ManyToOne, OneToMany, JoinColumn } from 'typeorm';
+import { Entity, PrimaryGeneratedColumn, Column, CreateDateColumn, UpdateDateColumn, ManyToOne, OneToMany, JoinColumn, Generated } from 'typeorm';
 import { Post } from './Post.js';
 import { User } from './UserEntity.js';
 
@@ -7,6 +7,7 @@ export type CommentStatus = 'pending' | 'approved' | 'spam' | 'deleted';
 @Entity('comments')
 export class Comment {
   @PrimaryGeneratedColumn()
+  @Generated('increment')
   id!: number;
 
   @Column()

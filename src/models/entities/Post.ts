@@ -1,4 +1,4 @@
-import { Entity, PrimaryGeneratedColumn, Column, CreateDateColumn, UpdateDateColumn, ManyToOne, OneToMany, JoinColumn } from 'typeorm';
+import { Entity, PrimaryGeneratedColumn, Column, CreateDateColumn, UpdateDateColumn, ManyToOne, OneToMany, JoinColumn, Generated } from 'typeorm';
 import { User } from './UserEntity.js';
 import { Category } from './Category.js';
 import { Comment } from './Comment.js';
@@ -15,6 +15,7 @@ export type PostStatus = 'draft' | 'published' | 'archived';
 @Entity('posts')
 export class Post {
   @PrimaryGeneratedColumn()
+  @Generated('increment')
   id!: number;
 
   @Column()

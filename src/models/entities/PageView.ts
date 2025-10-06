@@ -1,10 +1,11 @@
-import { Entity, PrimaryGeneratedColumn, Column, CreateDateColumn, ManyToOne, JoinColumn } from 'typeorm';
+import { Entity, PrimaryGeneratedColumn, Column, CreateDateColumn, ManyToOne, JoinColumn, Generated } from 'typeorm';
 import { Post } from './Post.js';
 import { User } from './UserEntity.js';
 
 @Entity('page_views')
 export class PageView {
   @PrimaryGeneratedColumn()
+  @Generated('increment')
   id!: number;
 
   @Column({ nullable: true })

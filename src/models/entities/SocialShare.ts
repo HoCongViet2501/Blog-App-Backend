@@ -1,4 +1,4 @@
-import { Entity, PrimaryGeneratedColumn, Column, CreateDateColumn, UpdateDateColumn, ManyToOne, JoinColumn } from 'typeorm';
+import { Entity, PrimaryGeneratedColumn, Column, CreateDateColumn, UpdateDateColumn, ManyToOne, JoinColumn, Generated } from 'typeorm';
 import { Post } from './Post.js';
 
 export type SocialPlatform = 'twitter' | 'facebook' | 'linkedin' | 'reddit' | 'pinterest';
@@ -6,6 +6,7 @@ export type SocialPlatform = 'twitter' | 'facebook' | 'linkedin' | 'reddit' | 'p
 @Entity('social_shares')
 export class SocialShare {
   @PrimaryGeneratedColumn()
+  @Generated('increment')
   id!: number;
 
   @Column()
