@@ -18,6 +18,7 @@ export function createExpressApp() {
 
 	const api = Router();
 	applySecurity(api);
+	
 	app.use('/api', api);
 
     // Register TSOA-generated routes

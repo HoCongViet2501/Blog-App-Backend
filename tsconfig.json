@@ -6,6 +6,7 @@
     "outDir": "./dist",
     "target": "ES2018",
     "module": "ES2022",
+    "lib": ["ES2021", "DOM"],
     "moduleResolution": "node",
     "esModuleInterop": true,
     "allowSyntheticDefaultImports": true,

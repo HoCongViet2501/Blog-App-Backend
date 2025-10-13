@@ -18,7 +18,20 @@ export class UserRepository {
         return await this.repo.find();
     }
 
-    async findUserById(id: number): Promise<User> {
+    async findUserById(id: number): Promise<User | null> {
         return await this.repo.findOneBy({ id });
+    }
+
+    async findUserByEmail(email: string): Promise<User | null> {
+        return await this.repo.findOneBy({ email });
+    }
+
+    async findUserByUsername(username: string): Promise<User | null> {
+        return await this.repo.findOneBy({ username });
+    }
+
+    async updateUser(id: number, updateData: Partial<CreateUserDTO>): Promise<User | null> {
+        await this.repo.update(id, updateData);
+        return await this.findUserById(id);
     }
 }
